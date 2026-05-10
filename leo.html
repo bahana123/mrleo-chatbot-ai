@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MrLeo Assistant AI CHATBOT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f4f7f6;
+            --user-msg-color: #4a90e2;
+            --bot-msg-color: #ffffff;
+            --text-color: #333;
+            --bg-color: #e6ecf0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('bg.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+        .chat-card {
+            width: 420px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .chat-header i { font-size: 1.5rem; }
+
+     
+        #chatbox {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: var(--secondary-color);
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            position: relative;
+            word-wrap: break-word;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+     
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--user-msg-color);
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+
+  
+.bot-message {
+    align-self: flex-start;
+
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--text-color);
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+
+.input-area {
+    padding: 15px;
+  
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #eee;
+}
+        .message-info {
+            font-size: 0.75rem;
+            margin-bottom: 5px;
+            color: rgba(0,0,0,0.5);
+        }
+        .user-message .message-info { color: rgba(255,255,255,0.7); text-align: right; }
+
+    
+        .input-area {
+            padding: 15px;
+            background: white;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus { border-color: var(--primary-color); }
+
+        button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover { transform: scale(1.05); box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        button:active { transform: scale(0.95); }
+
+   
+        #chatbox::-webkit-scrollbar { width: 6px; }
+        #chatbox::-webkit-scrollbar-thumb { background-color: rgba(0,0,0,0.1); border-radius: 3px; }
+
+     
+        .typing-indicator {
+            align-self: flex-start;
+            display: none; 
+            background-color: var(--bot-msg-color);
+            padding: 15px;
+            border-radius: 15px;
+            border-bottom-left-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .typing-indicator span {
+            height: 8px; width: 8px; background: #bbb;
+            display: inline-block; border-radius: 50%;
+            margin: 0 2px;
+            animation: bounce 1.3s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+        
+    </style>
+</head>
+<body>
+
+<div class="chat-card">
+    <div class="chat-header">
+        <i class="fas fa-robot"></i> MrLeo Assistant AI CHATBOT
+    </div>
+    
+    <div id="chatbox">
+        <div class="message bot-message">
+            <div class="message-info">MrLeo Assistant AI CHATBOT</div>
+            Assalamualaikum guys! Saya MrLeo Assistant, mentor belajarmu. Ada yang bisa saya bantu hari ini?
+        </div>
+        
+        <div class="typing-indicator" id="typing">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ketik pesan di sini..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chatbox'); 
+    const userInputField = document.getElementById('userInput');
+    const typingIndicator = document.getElementById('typing');
+
+    async function sendMessage() {
+        const message = userInputField.value.trim();
+        if (!message) return;
+
+        // 1. Tampilkan pesan User
+        appendMessage('user', message);
+        userInputField.value = '';
+
+   
+        typingIndicator.style.display = 'block';
+        scrollToBottom();
+
+        try {
+         
+            const response = await fetch('http://localhost:3000/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            });
+
+            const data = await response.json();
+            
+           
+            typingIndicator.style.display = 'none';
+            appendMessage('bot', data.reply);
+
+        } catch (error) {
+            console.error("Error:", error);
+            typingIndicator.style.display = 'none';
+            appendMessage('bot', "Maaf,. Sepertinya server sedang sibuk atau mati. Coba cek terminal VS Code-mu!");
+        }
+    }
+    function appendMessage(sender, text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message');
+        
+        if (sender === 'user') {
+            msgDiv.classList.add('user-message');
+            msgDiv.innerHTML = `<div class="message-info">Anda</div>${text}`;
+        } else {
+            msgDiv.classList.add('bot-message');
+            msgDiv.innerHTML = `<div class="message-info">MrLeo Assistant</div>${text}`;
+        }
+        
+        chatBox.insertBefore(msgDiv, typingIndicator);
+        scrollToBottom();
+    }
+    function scrollToBottom() {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+</script>
+
+</body>
+</html>
